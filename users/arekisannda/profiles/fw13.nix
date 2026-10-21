@@ -142,6 +142,7 @@ in
     nixpkgs-unstable.proton-vpn
     nixpkgs-unstable.streamcontroller
     polkit_gnome
+    pre-commit
     python314Packages.python-kasa
     readability-cli
     steam
