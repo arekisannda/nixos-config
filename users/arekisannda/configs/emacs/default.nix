@@ -332,6 +332,22 @@ let
     }
   );
 
+  org-latest = load-custom-packages (
+    { epkgs }:
+    epkgs.melpaBuild {
+      pname = "org";
+      version = "10.0.0";
+      src = fetchGit {
+        url = "https://git.savannah.gnu.org/git/emacs/org-mode.git";
+        ref = "main";
+        rev = "38e0eaeec4b1b3482be1afbf77373457bacd93f2";
+        shallow = true;
+      };
+      files = ''("lisp/*.el" "lisp/org-version.el" "lisp/org-loaddefs.el" "etc")'';
+      packageRequires = [ ];
+    }
+  );
+
   emacs = epkgs.overrideScope (
     _self: _super: rec {
       acp = acp-latest;
@@ -343,6 +359,7 @@ let
       exercism = exercism-dev;
       gptel = gptel-latest;
       leetcode = leetcode-dev;
+      org = org-latest;
       shell-maker = shell-maker-latest;
     }
   );
@@ -449,7 +466,7 @@ in
         ibuffer-project
         impatient-mode
         indent-bars
-        just-mode
+        just-ts-mode
         kotlin-mode
         kotlin-ts-mode
         latex-math-preview
