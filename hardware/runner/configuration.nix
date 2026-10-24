@@ -98,6 +98,7 @@ in
 
   environment.systemPackages = with pkgs; [
     neovim
+    tmux
   ];
 
   system.stateVersion = stateVersion;

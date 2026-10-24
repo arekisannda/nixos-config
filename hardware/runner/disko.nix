@@ -40,6 +40,27 @@
         };
       };
 
+      data = {
+        type = "disk";
+        device = "/dev/disk/by-id/ata-Samsung_SSD_850_PRO_512GB_S250NXAH208273Y";
+        content = {
+          type = "gpt";
+          partitions.lvm = {
+            size = "100%";
+            content = {
+              type = "lvm_pv";
+              vg = "data";
+            };
+          };
+        };
+      };
+    };
+
+    lvm_vg = {
+      data = {
+        type = "lvm_vg";
+        lvs = { };
+      };
     };
   };
 }
