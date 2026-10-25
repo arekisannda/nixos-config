@@ -32,6 +32,7 @@ let
     "network-tools"
     "system-tools"
     "audit"
+    "dictd"
 
     # configuration
     "networking-steam"

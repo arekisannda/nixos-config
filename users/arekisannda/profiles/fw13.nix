@@ -48,43 +48,44 @@ in
   };
 
   imports = [
-    (importWithArgs ../configs/mime)
-    (importWithArgs ../configs/git)
-    (importWithArgs ../configs/firefox)
-    (importWithArgs ../configs/gpg-agent)
+    (importWithArgs ../configs/borgmatic)
     (importWithArgs ../configs/dconf)
-    (importWithArgs ../configs/qt)
+    (importWithArgs ../configs/direnv)
+    (importWithArgs ../configs/emacs)
+    (importWithArgs ../configs/fcitx)
+    (importWithArgs ../configs/firefox)
     (importWithArgs ../configs/foot)
     (importWithArgs ../configs/fzf)
     (importWithArgs ../configs/gh)
-    (importWithArgs ../configs/ripgrep)
-    (importWithArgs ../configs/swaylock)
-    (importWithArgs ../configs/hyprlock)
-    (importWithArgs ../configs/swayr)
-    (importWithArgs ../configs/tmux)
-    (importWithArgs ../configs/zsh)
-    (importWithArgs ../configs/swayidle)
+    (importWithArgs ../configs/git)
+    (importWithArgs ../configs/gpg-agent)
     (importWithArgs ../configs/hypridle)
-    (importWithArgs ../configs/swaync)
-    (importWithArgs ../configs/rofi)
-    (importWithArgs ../configs/sway)
-    (importWithArgs ../configs/kvantum)
-    (importWithArgs ../configs/themes)
-    (importWithArgs ../configs/fcitx)
-    (importWithArgs ../configs/mise)
-    (importWithArgs ../configs/direnv)
-    (importWithArgs ../configs/emacs)
-    (importWithArgs ../configs/neovim)
-    (importWithArgs ../configs/latex)
-    (importWithArgs ../configs/mpv)
-    (importWithArgs ../configs/swappy)
-    (importWithArgs ../configs/wayprompt)
-    (importWithArgs ../configs/borgmatic)
-    (importWithArgs ../configs/wireproxy)
-    (importWithArgs ../configs/zathura)
-    (importWithArgs ../configs/waybar)
+    (importWithArgs ../configs/hyprlock)
     (importWithArgs ../configs/jellyfin)
+    (importWithArgs ../configs/kvantum)
+    (importWithArgs ../configs/latex)
+    (importWithArgs ../configs/mime)
+    (importWithArgs ../configs/mise)
+    (importWithArgs ../configs/mpv)
+    (importWithArgs ../configs/neovim)
     (importWithArgs ../configs/openscad)
+    (importWithArgs ../configs/qt)
+    (importWithArgs ../configs/ripgrep)
+    (importWithArgs ../configs/rofi)
+    (importWithArgs ../configs/swappy)
+    (importWithArgs ../configs/sway)
+    (importWithArgs ../configs/swayidle)
+    (importWithArgs ../configs/swaylock)
+    (importWithArgs ../configs/swaync)
+    (importWithArgs ../configs/swayr)
+    (importWithArgs ../configs/themes)
+    (importWithArgs ../configs/tmux)
+    (importWithArgs ../configs/waybar)
+    (importWithArgs ../configs/wayprompt)
+    (importWithArgs ../configs/wireproxy)
+    (importWithArgs ../configs/words)
+    (importWithArgs ../configs/zathura)
+    (importWithArgs ../configs/zsh)
   ];
 
   home.sessionVariables = {
@@ -121,7 +122,6 @@ in
     calibre
     cameractrls
     custompkgs.proton-drive
-    dict
     discord
     exercism
     farge
@@ -154,19 +154,13 @@ in
     xdg-user-dirs
     yt-dlp
 
-    (aspellWithDicts (
-      dicts: with dicts; [
-        en
-        en-computers
-      ]
-    ))
-
     #lsp
     custompkgs.action-languageserver
     nixpkgs-unstable.bash-language-server
     nixpkgs-unstable.cmake-language-server
     nixpkgs-unstable.emacs-lsp-booster
     nixpkgs-unstable.gopls
+    nixpkgs-unstable.just-lsp
     nixpkgs-unstable.ltex-ls-plus
     nixpkgs-unstable.lua-language-server
     nixpkgs-unstable.metals
