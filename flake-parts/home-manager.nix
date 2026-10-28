@@ -1,6 +1,11 @@
 args:
 
-{ self, inputs, ... }:
+{
+  self,
+  lib,
+  inputs,
+  ...
+}:
 
 let
   inherit (builtins)
@@ -98,7 +103,7 @@ in
                     nixpkgs-emacs
                     custompkgs
                     ;
-                  utils = (import ../utils { });
+                  utils = (import ../utils { inherit lib; });
                   stateVersion = args.stateVersion;
                   username = user;
                 };

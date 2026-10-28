@@ -2,6 +2,7 @@
   config,
   pkgs,
   lib,
+  utils,
   ...
 }:
 
@@ -19,20 +20,22 @@ in
           "R ${config.home.homeDirectory}"
           "- ${config.home.homeDirectory}/Books"
           "- ${config.home.homeDirectory}/Music"
+          "- ${config.home.homeDirectory}/Videos"
           "- ${config.home.homeDirectory}/Downloads"
           "- ${config.home.homeDirectory}/Desktop"
           "- ${config.home.homeDirectory}/.var"
           "- ${config.home.homeDirectory}/.cache"
           "- ${config.home.homeDirectory}/.encrypted"
           "- ${config.home.homeDirectory}/.thunderbird"
+          "- ${config.home.homeDirectory}/.local/mnt"
           "- ${config.home.homeDirectory}/.local/share/Steam"
+          "- ${config.home.homeDirectory}/.local/share/firefoxpwa"
           "- ${config.home.homeDirectory}/.local/share/flatpak"
           "- ${config.home.homeDirectory}/.local/share/docker/overlay2"
           "- ${config.home.homeDirectory}/.local/share/docker/image"
           "- ${config.home.homeDirectory}/.local/share/docker/containers"
           "- ${config.home.homeDirectory}/.local/share/docker/buildkit"
           "- ${config.home.homeDirectory}/.local/share/docker/tmp"
-          "- ${config.home.homeDirectory}/.local/mnt"
         ];
 
         storage = {
@@ -160,4 +163,96 @@ in
         --syslog-verbosity 1
   '';
 
+  xdg.configFile."borgmatic.d/.justfile" = {
+    enable = true;
+    force = true;
+    text = utils.codegen.justfile {
+      settings = {
+        default-list = true;
+      };
+
+      variables = { };
+
+      recipes = {
+        "_create-archive" = {
+          params = [
+            "target"
+            "dry"
+          ];
+          doc = "Create archive";
+          run = ''
+            ${pkgs.systemd}/bin/systemd-inhibit \
+              --who="borgmatic" \
+              --what="sleep:shutdown" \
+              --why="Prevent interrupting scheduled backup" \
+              ${config.programs.borgmatic.package}/bin/borgmatic \
+                --config ${config.xdg.configHome}/borgmatic.d/{{ target }}.yaml \
+                {{if dry == "false" { "" } else { "--dry-run" } }} \
+                --stats \
+                --verbosity 1 \
+                --list \
+                --syslog-verbosity 1
+          '';
+        };
+
+        "_prune" = {
+          params = [
+            "target"
+            "dry"
+          ];
+          doc = "Prune target";
+          run = ''
+            ${config.programs.borgmatic.package}/bin/borgmatic \
+              --config ${config.xdg.configHome}/borgmatic.d/{{ target }}.yaml \
+              {{if dry == "false" { "" } else { "--dry-run" } }} \
+              --verbosity 1 \
+              --syslog-verbosity 1 \
+              prune
+          '';
+        };
+
+        "_compact" = {
+          params = [
+            "target"
+            "dry"
+          ];
+          doc = "Compact target";
+          run = ''
+            ${config.programs.borgmatic.package}/bin/borgmatic \
+              --config ${config.xdg.configHome}/borgmatic.d/{{ target }}.yaml \
+              {{if dry == "false" { "" } else { "--dry-run" } }} \
+              --verbosity 1 \
+              --syslog-verbosity 1 \
+              compact
+          '';
+        };
+      }
+      // builtins.listToAttrs (
+        builtins.concatMap (backup: [
+          {
+            name = "create-archive-${backup}";
+            value = {
+              params = [ ''dry="false"'' ];
+              doc = "Backup ${backup}";
+              deps = [ ''(_create-archive "${backup}" dry)'' ];
+              run = "";
+            };
+          }
+
+          {
+            name = "prune-compact-${backup}";
+            value = {
+              params = [ ''dry="false"'' ];
+              doc = "Prune and compact ${backup}";
+              deps = [
+                ''(_prune "${backup}" dry)''
+                ''(_compact "${backup}" dry)''
+              ];
+              run = "";
+            };
+          }
+        ]) (builtins.attrNames config.programs.borgmatic.backups)
+      );
+    };
+  };
 }
