@@ -9,14 +9,15 @@
 }:
 
 {
-  build.lastModified = 1792113248;
+  build.lastModified = 1794692211;
 
   imports = [
     (modulesPath + "/installer/cd-dvd/installation-cd-minimal.nix")
   ];
 
+  boot.kernelModules = [ "zfs" ];
   boot.kernelParams = [ "copytoram" ];
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelPackages = pkgs.linuxPackages;
   boot.supportedFilesystems = lib.mkForce [
     "btrfs"
     "reiserfs"
@@ -25,6 +26,7 @@
     "xfs"
     "ntfs"
     "cifs"
+    "zfs"
   ];
 
   systemd.services.sshd.wantedBy = pkgs.lib.mkForce [ "multi-user.target" ];

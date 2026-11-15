@@ -54,6 +54,74 @@
           };
         };
       };
+
+      t9a = {
+        type = "disk";
+        device = "/dev/disk/by-id/usb-Samsung_PSSD_T9_S742NJ0WA07938L-0:0";
+        content = {
+          type = "gpt";
+          partitions = {
+            zfs = {
+              size = "100%";
+              content = {
+                type = "zfs";
+                pool = "backup";
+              };
+            };
+          };
+        };
+      };
+
+      t9b = {
+        type = "disk";
+        device = "/dev/disk/by-id/usb-Samsung_PSSD_T9_S742NJ0WA08324B-0:0";
+        content = {
+          type = "gpt";
+          partitions = {
+            zfs = {
+              size = "100%";
+              content = {
+                type = "zfs";
+                pool = "backup";
+              };
+            };
+          };
+        };
+      };
+    };
+
+    zpool = {
+      backup = {
+        type = "zpool";
+        mode = "mirror";
+
+        options = {
+          ashift = "12";
+          autoexpand = "on";
+          autotrim = "on";
+        };
+
+        rootFsOptions = {
+          mountpoint = "none";
+          compression = "lz4";
+          atime = "off";
+          xattr = "sa";
+          dnodesize = "auto";
+          "com.sun:auto-snapshot" = "false";
+        };
+
+        datasets = {
+          borg = {
+            type = "zfs_fs";
+            mountpoint = "/srv/borg";
+            mountOptions = [ "nofail" ];
+            options = {
+              recordsize = "1M";
+              quota = "1.5T";
+            };
+          };
+        };
+      };
     };
 
     lvm_vg = {

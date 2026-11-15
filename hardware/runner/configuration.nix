@@ -37,7 +37,7 @@ in
   ++ importUsers
   ++ importFeatures;
 
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelPackages = pkgs.linuxPackages;
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.initrd.systemd.enable = true;
@@ -71,6 +71,21 @@ in
     pkcs11.enable = true;
     tctiEnvironment.enable = true;
   };
+
+  nix.settings = {
+    cores = 3;
+    max-jobs = 1;
+  };
+
+  nix.daemonCPUSchedPolicy = "idle";
+  nix.daemonIOSchedClass = "idle";
+
+  systemd.services.nix-daemon.serviceConfig = {
+    MemoryHigh = "70%";
+    MemoryMax = "85%";
+  };
+
+  zramSwap.enable = true;
 
   services.fwupd.enable = true;
 
