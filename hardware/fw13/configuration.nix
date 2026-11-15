@@ -30,6 +30,7 @@ let
     "system-tools"
     "audit"
     "dictd"
+    "tailscale"
 
     # configuration
     "networking-steam"
