@@ -1,5 +1,5 @@
-{ lib, ... }:
+attr:
 
 {
-  justfile = import ./justfile.nix { inherit lib; };
+  justfile = import ./justfile.nix attr;
 }

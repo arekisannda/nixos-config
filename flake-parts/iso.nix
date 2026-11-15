@@ -7,7 +7,7 @@ _args:
   config,
   withSystem,
   ...
-}:
+}@attr:
 
 let
   inherit (builtins)
@@ -18,7 +18,7 @@ let
     pathExists
     ;
 
-  utils = (import ../utils { });
+  utils = (import ../utils attr);
 
   isoDir = self.outPath + "/iso";
   isoTargets = map (file: replaceStrings [ ".nix" ] [ "" ] file) (attrNames (readDir "${isoDir}"));
@@ -32,6 +32,20 @@ let
 
   getTargetIdentifier = name: lib.removePrefix "${(getTargetSystem name)}-" name;
 
+  mkPackages =
+    target: input:
+    let
+      system = (getTargetSystem target);
+    in
+    withSystem system (
+      { ... }:
+      import input {
+        inherit system;
+        overlays = builtins.attrValues self.overlays;
+        config.allowUnfree = true;
+      }
+    );
+
   makeISO =
     { target, ... }:
     let
@@ -40,9 +54,7 @@ let
     lib.nixosSystem {
       specialArgs = {
         inherit target;
-        nixpkgs-unstable = (
-          withSystem (getTargetSystem target) ({ nixpkgs-iso-unstable, ... }: nixpkgs-iso-unstable)
-        );
+        nixpkgs-unstable = mkPackages target inputs.nixpkgs-iso-unstable;
       };
 
       system = getTargetSystem target;
@@ -79,9 +91,7 @@ in
     in
     {
       # use `nixpkgs-iso` as pkg
-      nixpkgs.pkgs = lib.mkForce (
-        withSystem (getTargetSystem target) ({ nixpkgs-iso, ... }: nixpkgs-iso)
-      );
+      nixpkgs.pkgs = lib.mkForce (mkPackages target inputs.nixpkgs-iso);
 
       image.baseName = lib.mkForce (
         lib.concatStringsSep "-" [

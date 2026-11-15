@@ -78,8 +78,6 @@
           _module.args.pkgs = mkPackages inputs.nixpkgs;
           _module.args.nixpkgs-unstable = mkPackages inputs.nixpkgs-unstable;
           _module.args.nixpkgs-emacs = mkPackages inputs.nixpkgs-emacs;
-          _module.args.nixpkgs-iso = mkPackages inputs.nixpkgs-iso;
-          _module.args.nixpkgs-iso-unstable = mkPackages inputs.nixpkgs-iso-unstable;
           _module.args.custompkgs = inputs'.custompkgs.packages;
 
           devShells.default = pkgs.mkShell {

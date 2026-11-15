@@ -1,7 +1,6 @@
 {
   users ? [ ],
-  modulesDir,
-  usersDir,
+  utils,
   ...
 }:
 
@@ -14,9 +13,7 @@
 }:
 
 let
-  featuresDir = modulesDir + "/features";
-
-  importFeatures = map (e: featuresDir + "/${e}.nix") [
+  importFeatures = utils.modules.addFeatures [
     # system
     "base"
     "amd"
@@ -38,7 +35,7 @@ let
     "networking-steam"
   ];
 
-  importUsers = map (u: usersDir + "/${u}/default.nix") users;
+  importUsers = utils.users.addUsers users;
 
   importHardware = [
     nixos-hardware.framework-amd-ai-300-series

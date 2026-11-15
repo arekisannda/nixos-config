@@ -1,6 +1,6 @@
 {
   users ? [ ],
-  usersDir,
+  utils,
   ...
 }:
 
@@ -18,7 +18,11 @@ let
     ./services/jellyfin.nix
   ];
 
-  importUsers = map (u: usersDir + "/${u}/default.nix") users;
+  importFeatures = utils.modules.addFeatures [
+    "remote-edit"
+  ];
+
+  importUsers = utils.users.addUsers users;
 in
 {
   imports = [
@@ -27,7 +31,8 @@ in
     ./hardware-configuration.nix
   ]
   ++ importServices
-  ++ importUsers;
+  ++ importUsers
+  ++ importFeatures;
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
@@ -110,9 +115,7 @@ in
     ];
   };
 
-  environment.systemPackages = with pkgs; [
-    neovim
-  ];
+  environment.systemPackages = [ ];
 
   system.stateVersion = stateVersion;
 }

@@ -1,6 +1,6 @@
 {
   users ? [ ],
-  usersDir,
+  utils,
   ...
 }:
 
@@ -14,9 +14,16 @@
 }:
 
 let
-  importServices = [ ];
+  importServices = [
+    ./services/borgbackup.nix
+    ../../modules/features/remote-edit.nix
+  ];
 
-  importUsers = map (u: usersDir + "/${u}/default.nix") users;
+  importFeatures = utils.modules.addFeatures [
+    "remote-edit"
+  ];
+
+  importUsers = utils.users.addUsers users;
 in
 {
   imports = [
@@ -27,7 +34,8 @@ in
     ./hardware-configuration.nix
   ]
   ++ importServices
-  ++ importUsers;
+  ++ importUsers
+  ++ importFeatures;
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.loader.systemd-boot.enable = true;
@@ -96,10 +104,7 @@ in
     ];
   };
 
-  environment.systemPackages = with pkgs; [
-    neovim
-    tmux
-  ];
+  environment.systemPackages = [ ];
 
   system.stateVersion = stateVersion;
 }

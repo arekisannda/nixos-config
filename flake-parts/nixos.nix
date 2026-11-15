@@ -5,7 +5,7 @@ args:
   withSystem,
   inputs,
   ...
-}:
+}@attr:
 
 let
   inherit (builtins)
@@ -115,8 +115,7 @@ in
         ++ lib.optional (pathExists configurationPath) (
           import configurationPath {
             users = usersConfig.users;
-            modulesDir = self.outPath + "/modules";
-            usersDir = self.outPath + "/users";
+            utils = (import ../utils attr);
           }
         );
     };

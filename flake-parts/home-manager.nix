@@ -2,10 +2,9 @@ args:
 
 {
   self,
-  lib,
   inputs,
   ...
-}:
+}@attr:
 
 let
   inherit (builtins)
@@ -15,7 +14,9 @@ let
     replaceStrings
     ;
 
-  usersDir = self.outPath + "/users";
+  utils = (import ../utils attr);
+
+  usersDir = utils.users.usersDir;
   users = (attrNames (readDir usersDir));
   userProfiles =
     user:
@@ -102,8 +103,9 @@ in
                     nixpkgs-unstable
                     nixpkgs-emacs
                     custompkgs
+                    utils
                     ;
-                  utils = (import ../utils { inherit lib; });
+                  hostname = profile;
                   stateVersion = args.stateVersion;
                   username = user;
                 };
