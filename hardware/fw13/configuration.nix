@@ -118,7 +118,7 @@ in
   security.pam.services.login.fprintAuth = false;
   security.pam.services.polkit-1.fprintAuth = false;
   security.pam.services.swaylock.fprintAuth = true;
-  security.pam.services.hyprlock.fprintAuth = true;
+  security.pam.services.hyprlock.fprintAuth = false;
   security.pam.services.greetd.fprintAuth = false;
   security.pam.services.greetd.enableGnomeKeyring = true;
   security.pam.services.greetd.gnupg = {

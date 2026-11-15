@@ -61,7 +61,6 @@ in
     (importWithArgs ../configs/gpg-agent)
     (importWithArgs ../configs/hypridle)
     (importWithArgs ../configs/hyprlock)
-    (importWithArgs ../configs/jellyfin)
     (importWithArgs ../configs/kvantum)
     (importWithArgs ../configs/latex)
     (importWithArgs ../configs/mime)
@@ -114,6 +113,7 @@ in
   services.gnome-keyring.enable = true;
   services.protonmail-bridge.enable = true;
   services.protonmail-bridge.extraPackages = with pkgs; [ gnome-keyring ];
+  services.tailscale-systray.enable = true;
 
   home.packages = with pkgs; [
     alarm-clock-applet
@@ -200,6 +200,7 @@ in
     ruff
     shfmt
     strace
+    tlaplus
     treefmt
     uv
     valgrind

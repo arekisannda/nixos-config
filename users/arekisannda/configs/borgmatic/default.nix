@@ -3,6 +3,7 @@
   pkgs,
   lib,
   utils,
+  hostname,
   ...
 }:
 
@@ -40,13 +41,6 @@ in
 
         storage = {
           encryptionPasscommand = "${pkgs.coreutils}/bin/cat ${config.sops.secrets.borg.path}";
-        };
-
-        retention = {
-          keepWithin = "3H";
-          keepDaily = 7;
-          keepWeekly = 4;
-          keepMonthly = 6;
         };
 
         hooks = {
@@ -92,10 +86,18 @@ in
         backup = {
           inherit
             storage
-            retention
             hooks
             output
             ;
+
+          retention = {
+            keepWithin = "3H";
+            keepDaily = 14;
+            keepWeekly = 8;
+            keepMonthly = 12;
+            keepYearly = 2;
+          };
+
           location = {
             patterns = locationPatterns;
             repositories = [
@@ -107,37 +109,25 @@ in
           };
         };
 
-        recovery_alpha = {
+        remote = {
           inherit
             storage
-            retention
             hooks
             output
             ;
-          location = {
-            patterns = locationPatterns;
-            repositories = [
-              {
-                "path" = "/run/media/${config.home.username}/stasis_alpha";
-                "label" = "stasis alpha";
-              }
-            ];
-          };
-        };
 
-        recovery_beta = {
-          inherit
-            storage
-            retention
-            hooks
-            output
-            ;
+          retention = {
+            keepDaily = 7;
+            keepWeekly = 4;
+            keepMonthly = 3;
+          };
+
           location = {
             patterns = locationPatterns;
             repositories = [
               {
-                "path" = "/run/media/${config.home.username}/stasis_beta";
-                "label" = "stasis beta";
+                "path" = "ssh://runner.borgbackup/srv/borg/${hostname}";
+                "label" = "remote";
               }
             ];
           };
