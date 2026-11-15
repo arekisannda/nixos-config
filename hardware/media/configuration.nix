@@ -94,7 +94,10 @@ in
     };
   };
 
-  networking.hostName = "media";
+  networking = {
+    hostName = "media";
+    domain = "mgmt";
+  };
   networking.wireless.enable = false;
   networking.useDHCP = true;
 

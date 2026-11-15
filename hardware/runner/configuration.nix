@@ -83,7 +83,10 @@ in
     };
   };
 
-  networking.hostName = "runner";
+  networking = {
+    hostName = "runner";
+    domain = "server";
+  };
   networking.wireless.enable = false;
   networking.useDHCP = true;
 

@@ -42,7 +42,7 @@ _rebuild-target-list:
 
 [group('nixos')]
 _get-target-hostname target:
-    @{{ nix-eval }} .#nixosConfigurations.{{ target }}.config.networking.fqdn
+    @{{ nix-eval }} .#nixosConfigurations.{{ target }}.config.networking.fqdn 2> /dev/null || echo -n {{ target }}
 
 [group('nixos')]
 _rebuild-target target dry:
