@@ -1,5 +1,23 @@
 { config, lib, ... }:
 
+let
+  makeZFS = pool: disk: {
+    type = "disk";
+    device = "/dev/disk/by-id/${disk}";
+    content = {
+      type = "gpt";
+      partitions = {
+        zfs = {
+          size = "100%";
+          content = {
+            type = "zfs";
+            pool = pool;
+          };
+        };
+      };
+    };
+  };
+in
 {
   useDisko = true;
 
@@ -55,38 +73,18 @@
         };
       };
 
-      t9a = {
-        type = "disk";
-        device = "/dev/disk/by-id/usb-Samsung_PSSD_T9_S742NJ0WA07938L-0:0";
-        content = {
-          type = "gpt";
-          partitions = {
-            zfs = {
-              size = "100%";
-              content = {
-                type = "zfs";
-                pool = "backup";
-              };
-            };
-          };
-        };
-      };
+      t9a = makeZFS "backup" "usb-Samsung_PSSD_T9_S742NJ0WA07938L-0:0";
+      t9b = makeZFS "backup" "usb-Samsung_PSSD_T9_S742NJ0WA08324B-0:0";
 
-      t9b = {
-        type = "disk";
-        device = "/dev/disk/by-id/usb-Samsung_PSSD_T9_S742NJ0WA08324B-0:0";
-        content = {
-          type = "gpt";
-          partitions = {
-            zfs = {
-              size = "100%";
-              content = {
-                type = "zfs";
-                pool = "backup";
-              };
-            };
-          };
-        };
+      ttc_a = makeZFS "remote" "ata-Timetec_30TT25SATA-1TB_TYW260808A1E3454";
+      ttc_b = makeZFS "remote" "ata-Timetec_30TT25SATA-1TB_TYW260808A1E3455";
+      ttc_c = makeZFS "remote" "ata-Timetec_30TT25SATA-1TB_TYW260808A1E3557";
+    };
+
+    lvm_vg = {
+      data = {
+        type = "lvm_vg";
+        lvs = { };
       };
     };
 
@@ -113,7 +111,7 @@
         datasets = {
           borg = {
             type = "zfs_fs";
-            mountpoint = "/srv/borg";
+            mountpoint = "/srv/borg/backup";
             mountOptions = [ "nofail" ];
             options = {
               recordsize = "1M";
@@ -122,12 +120,37 @@
           };
         };
       };
-    };
 
-    lvm_vg = {
-      data = {
-        type = "lvm_vg";
-        lvs = { };
+      remote = {
+        type = "zpool";
+        mode = "mirror";
+
+        options = {
+          ashift = "12";
+          autoexpand = "on";
+          autotrim = "on";
+        };
+
+        rootFsOptions = {
+          mountpoint = "none";
+          compression = "lz4";
+          atime = "off";
+          xattr = "sa";
+          dnodesize = "auto";
+          "com.sun:auto-snapshot" = "false";
+        };
+
+        datasets = {
+          borg = {
+            type = "zfs_fs";
+            mountpoint = "/srv/borg/remote";
+            mountOptions = [ "nofail" ];
+            options = {
+              recordsize = "1M";
+              quota = "750G";
+            };
+          };
+        };
       };
     };
   };

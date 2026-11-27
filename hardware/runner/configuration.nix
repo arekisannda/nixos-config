@@ -122,7 +122,9 @@ in
     ];
   };
 
-  environment.systemPackages = [ ];
+  environment.systemPackages = with pkgs; [
+    disko
+  ];
 
   system.stateVersion = stateVersion;
 }
