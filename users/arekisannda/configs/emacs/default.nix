@@ -25,54 +25,6 @@ let
   #     }
   #   )).overrideAttrs (previousAttrs: { });
 
-  scad-dbus = load-custom-packages (
-    { epkgs }:
-    epkgs.melpaBuild {
-      pname = "scad-dbus";
-      ename = "scad-dbus";
-      version = "0.1.0";
-      src = fetchGit {
-        url = "git@github.com:Lenbok/scad-dbus.git";
-        ref = "v0.1";
-        rev = "143768dc769f74e5c5c396a75529bb17202f9e1a";
-      };
-      packageRequires = [
-        epkgs.scad-mode
-        epkgs.hydra
-      ];
-    }
-  );
-
-  lazytab = load-custom-packages (
-    { epkgs }:
-    epkgs.melpaBuild {
-      pname = "lazytab";
-      ename = "lazytab";
-      version = "0.1.0";
-      src = fetchGit {
-        url = "git@github.com:karthink/lazytab.git";
-        ref = "master";
-        rev = "1cc4969c81cfa5ca87db598417c4193ada1470e4";
-      };
-      packageRequires = [ epkgs.cdlatex ];
-    }
-  );
-
-  eglot-booster = load-custom-packages (
-    { epkgs }:
-    epkgs.melpaBuild {
-      pname = "eglot-booster";
-      ename = "eglot-booster";
-      version = "0.1.0";
-      src = fetchGit {
-        url = "git@github.com:jdtsmith/eglot-booster.git";
-        ref = "main";
-        rev = "cab7803c4f0adc7fff9da6680f90110674bb7a22";
-      };
-      packageRequires = [ ];
-    }
-  );
-
   activities-latest = load-custom-packages (
     { epkgs }:
     epkgs.melpaBuild {
@@ -85,6 +37,54 @@ let
         rev = "d735c0f2c714ac98248ee17d765bfa8310201d53";
       };
       packageRequires = [ epkgs.persist ];
+    }
+  );
+
+  acp-latest = load-custom-packages (
+    { epkgs }:
+    epkgs.melpaBuild {
+      pname = "acp";
+      ename = "acp";
+      version = "0.20.3";
+      src = fetchGit {
+        url = "git@github.com:xenodium/acp.el.git";
+        ref = "v0.20.3";
+        rev = "041470ecff003630e03f061584d41071c36f0124";
+      };
+      packageRequires = [ ];
+    }
+  );
+
+  agent-shell-latest = load-custom-packages (
+    { epkgs }:
+    epkgs.melpaBuild {
+      pname = "agent-shell";
+      ename = "agent-shell";
+      version = "0.98.4";
+      src = fetchGit {
+        url = "git@github.com:xenodium/agent-shell.git";
+        ref = "v0.98.4";
+        rev = "426d57ee074de89432ecf8b41a7b71a9ec685c37";
+      };
+      packageRequires = [
+        shell-maker-latest
+        acp-latest
+      ];
+    }
+  );
+
+  cape-latest = load-custom-packages (
+    { epkgs }:
+    epkgs.melpaBuild {
+      pname = "cape";
+      ename = "cape";
+      version = "2.9.0";
+      src = fetchGit {
+        url = "git@github.com:minad/cape.git";
+        ref = "2.9";
+        rev = "f0135abaf95a22b9fb2c951751a5d0733ce61bbd";
+      };
+      packageRequires = [ epkgs.compat ];
     }
   );
 
@@ -104,138 +104,6 @@ let
     }
   );
 
-  cape-latest = load-custom-packages (
-    { epkgs }:
-    epkgs.melpaBuild {
-      pname = "cape";
-      ename = "cape";
-      version = "2.9.0";
-      src = fetchGit {
-        url = "git@github.com:minad/cape.git";
-        ref = "2.9";
-        rev = "f0135abaf95a22b9fb2c951751a5d0733ce61bbd";
-      };
-      packageRequires = [ epkgs.compat ];
-    }
-  );
-
-  gptel-latest = load-custom-packages (
-    { epkgs }:
-    epkgs.melpaBuild {
-      pname = "gptel";
-      ename = "gptel";
-      version = "0.9.9";
-      src = fetchGit {
-        url = "git@github.com:karthink/gptel.git";
-        ref = "v0.9.9.4";
-        rev = "d221329ee3aa0198ad51c003a8d94b2af3a72dce";
-      };
-      packageRequires = [
-        epkgs.compat
-        epkgs.transient
-      ];
-    }
-  );
-
-  acp-latest = load-custom-packages (
-    { epkgs }:
-    epkgs.melpaBuild {
-      pname = "acp";
-      ename = "acp";
-      version = "0.13.1";
-      src = fetchGit {
-        url = "git@github.com:xenodium/acp.el.git";
-        ref = "v0.13.1";
-        rev = "a29cb161ac95f1819f34481a98666707661c5cf8";
-      };
-      packageRequires = [ ];
-    }
-  );
-
-  shell-maker-latest = load-custom-packages (
-    { epkgs }:
-    epkgs.melpaBuild {
-      pname = "shell-maker";
-      ename = "shell-maker";
-      version = "0.97.1";
-      src = fetchGit {
-        url = "git@github.com:xenodium/shell-maker.git";
-        ref = "v0.97.1";
-        rev = "e7c11e029f3fb54f2c04803d3833e0ccaff4ed3e";
-      };
-      packageRequires = [ ];
-    }
-  );
-
-  agent-shell-latest = load-custom-packages (
-    { epkgs }:
-    epkgs.melpaBuild {
-      pname = "agent-shell";
-      ename = "agent-shell";
-      version = "0.71.2";
-      src = fetchGit {
-        url = "git@github.com:xenodium/agent-shell.git";
-        ref = "v0.71.2";
-        rev = "a896bcc1781125ce9d09a78d8f28339cabce1533";
-      };
-      packageRequires = [
-        shell-maker-latest
-        acp-latest
-      ];
-    }
-  );
-
-  leetcode-dev = load-custom-packages (
-    { epkgs }:
-    epkgs.melpaBuild {
-      pname = "leetcode";
-      ename = "leetcode";
-      version = "0.1.28";
-      src = fetchGit {
-        url = "git@github.com:arekisannda/leetcode.el.git";
-        ref = "feature/use-question-list-v2";
-        rev = "65313d6144b8d15bb42b2ca8e11c7e21f284d6fe";
-      };
-      packageRequires = [
-        epkgs.aio
-        epkgs.log4e
-        epkgs.s
-        epkgs.persist
-      ];
-    }
-  );
-
-  exercism-dev = load-custom-packages (
-    { epkgs }:
-    epkgs.melpaBuild {
-      pname = "exercism";
-      ename = "exercism";
-      version = "0.1.0";
-      src = fetchGit {
-        url = "git@github.com:arekisannda/exercism.el.git";
-        ref = "main";
-        rev = "5dfc236cc440d7084a5ce5240438a8f253c18327";
-      };
-      packageRequires = [ ];
-    }
-  );
-
-  windex = load-custom-packages (
-    { epkgs }:
-    epkgs.melpaBuild {
-      pname = "windex";
-      version = "0.0.12";
-      src = fetchGit {
-        url = "git@github.com:arekisannda/emacs-windex.git";
-        ref = "v0.0.12";
-        rev = "4d5b058558a2d183c468f7aef0055aff4a63d75b";
-      };
-      packageRequires = [
-        epkgs.posframe
-      ];
-    }
-  );
-
   doom-themes-latest = load-custom-packages (
     { epkgs }:
     epkgs.melpaBuild {
@@ -247,6 +115,21 @@ let
         rev = "a59202912ad55014e53a685eee6cd94130bdd4fd";
       };
       files = ''("*.el" "extensions/*.el" "themes/*.el")'';
+      packageRequires = [ ];
+    }
+  );
+
+  eglot-booster = load-custom-packages (
+    { epkgs }:
+    epkgs.melpaBuild {
+      pname = "eglot-booster";
+      ename = "eglot-booster";
+      version = "0.1.0";
+      src = fetchGit {
+        url = "git@github.com:jdtsmith/eglot-booster.git";
+        ref = "main";
+        rev = "cab7803c4f0adc7fff9da6680f90110674bb7a22";
+      };
       packageRequires = [ ];
     }
   );
@@ -332,6 +215,74 @@ let
     }
   );
 
+  exercism-dev = load-custom-packages (
+    { epkgs }:
+    epkgs.melpaBuild {
+      pname = "exercism";
+      ename = "exercism";
+      version = "0.1.0";
+      src = fetchGit {
+        url = "git@github.com:arekisannda/exercism.el.git";
+        ref = "main";
+        rev = "5dfc236cc440d7084a5ce5240438a8f253c18327";
+      };
+      packageRequires = [ ];
+    }
+  );
+
+  gptel-latest = load-custom-packages (
+    { epkgs }:
+    epkgs.melpaBuild {
+      pname = "gptel";
+      ename = "gptel";
+      version = "0.9.9";
+      src = fetchGit {
+        url = "git@github.com:karthink/gptel.git";
+        ref = "v0.9.9.4";
+        rev = "d221329ee3aa0198ad51c003a8d94b2af3a72dce";
+      };
+      packageRequires = [
+        epkgs.compat
+        epkgs.transient
+      ];
+    }
+  );
+
+  lazytab = load-custom-packages (
+    { epkgs }:
+    epkgs.melpaBuild {
+      pname = "lazytab";
+      ename = "lazytab";
+      version = "0.1.0";
+      src = fetchGit {
+        url = "git@github.com:karthink/lazytab.git";
+        ref = "master";
+        rev = "1cc4969c81cfa5ca87db598417c4193ada1470e4";
+      };
+      packageRequires = [ epkgs.cdlatex ];
+    }
+  );
+
+  leetcode-dev = load-custom-packages (
+    { epkgs }:
+    epkgs.melpaBuild {
+      pname = "leetcode";
+      ename = "leetcode";
+      version = "0.1.28";
+      src = fetchGit {
+        url = "git@github.com:arekisannda/leetcode.el.git";
+        ref = "feature/use-question-list-v2";
+        rev = "65313d6144b8d15bb42b2ca8e11c7e21f284d6fe";
+      };
+      packageRequires = [
+        epkgs.aio
+        epkgs.log4e
+        epkgs.s
+        epkgs.persist
+      ];
+    }
+  );
+
   org-latest = load-custom-packages (
     { epkgs }:
     epkgs.melpaBuild {
@@ -348,6 +299,93 @@ let
     }
   );
 
+  om-dash-latest = load-custom-packages (
+    { epkgs }:
+    epkgs.melpaBuild {
+      pname = "om-dash";
+      ename = "om-dash";
+      version = "0.7.0";
+      src = fetchGit {
+        url = "git@github.com:arekisannda/om-dash.git";
+        ref = "main";
+        rev = "31df3bec4bdde4bd65784bd0e43116fd8eab0239";
+      };
+      files = ''("*.el")'';
+      packageRequires = [
+        epkgs.let-alist
+        epkgs.org-ql
+        epkgs.s
+        epkgs.ts
+      ];
+    }
+  );
+
+  remoto-latest = load-custom-packages (
+    { epkgs }:
+    epkgs.melpaBuild {
+      pname = "remoto";
+      ename = "remoto";
+      version = "2.9.1";
+      src = fetchGit {
+        url = "git@github.com:agzam/remoto.el.git";
+        ref = "2.9.1";
+        rev = "3fccf0c0384f32108758323f1691f6dda3c164c9";
+      };
+      packageRequires = [
+        epkgs.ghub
+      ];
+    }
+  );
+
+  scad-dbus = load-custom-packages (
+    { epkgs }:
+    epkgs.melpaBuild {
+      pname = "scad-dbus";
+      ename = "scad-dbus";
+      version = "0.1.0";
+      src = fetchGit {
+        url = "git@github.com:Lenbok/scad-dbus.git";
+        ref = "v0.1";
+        rev = "143768dc769f74e5c5c396a75529bb17202f9e1a";
+      };
+      packageRequires = [
+        epkgs.scad-mode
+        epkgs.hydra
+      ];
+    }
+  );
+
+  shell-maker-latest = load-custom-packages (
+    { epkgs }:
+    epkgs.melpaBuild {
+      pname = "shell-maker";
+      ename = "shell-maker";
+      version = "0.98.3";
+      src = fetchGit {
+        url = "git@github.com:xenodium/shell-maker.git";
+        ref = "v0.98.3";
+        rev = "cba42efd503bbdf19a7244b9119efd8764e99ecb";
+      };
+      packageRequires = [ ];
+    }
+  );
+
+  windex = load-custom-packages (
+    { epkgs }:
+    epkgs.melpaBuild {
+      pname = "windex";
+      version = "0.0.12";
+      src = fetchGit {
+        url = "git@github.com:arekisannda/emacs-windex.git";
+        ref = "v0.0.12";
+        rev = "4d5b058558a2d183c468f7aef0055aff4a63d75b";
+      };
+      packageRequires = [
+        epkgs.posframe
+      ];
+    }
+  );
+
   emacs = epkgs.overrideScope (
     _self: _super: rec {
       acp = acp-latest;
@@ -359,7 +397,9 @@ let
       exercism = exercism-dev;
       gptel = gptel-latest;
       leetcode = leetcode-dev;
+      om-dash = om-dash-latest;
       org = org-latest;
+      remoto = remoto-latest;
       shell-maker = shell-maker-latest;
     }
   );
@@ -488,6 +528,7 @@ in
         ob-mermaid
         ob-rust
         ob-typescript
+        om-dash
         orderless
         org
         org-contrib
@@ -506,6 +547,7 @@ in
         prettier-js
         rainbow-delimiters
         rainbow-mode
+        remoto
         rfc-mode
         rmsbolt
         rust-mode
@@ -520,6 +562,7 @@ in
         treemacs-nerd-icons
         treemacs-tab-bar
         treesit-fold
+        ts
         typescript-mode
         typst-ts-mode
         undo-fu
