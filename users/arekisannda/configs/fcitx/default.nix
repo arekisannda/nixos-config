@@ -1,17 +1,14 @@
-{ nixpkgs-emacs, ... }:
+{ pkgs, ... }:
 
-let
-  packages = nixpkgs-emacs;
-in
 {
   i18n.inputMethod = {
     enable = true;
     type = "fcitx5";
 
     fcitx5 = {
-      fcitx5-with-addons = packages.qt6Packages.fcitx5-with-addons;
+      fcitx5-with-addons = pkgs.qt6Packages.fcitx5-with-addons;
       waylandFrontend = true;
-      addons = with packages; [
+      addons = with pkgs; [
         qt6Packages.fcitx5-configtool
         fcitx5-gtk
         fcitx5-hangul

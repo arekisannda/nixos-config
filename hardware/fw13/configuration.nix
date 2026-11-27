@@ -134,6 +134,7 @@ in
   };
 
   # Default Services
+  services.hardware.bolt.enable = true;
   services.fprintd.enable = true;
   services.fprintd.tod = {
     enable = true;
