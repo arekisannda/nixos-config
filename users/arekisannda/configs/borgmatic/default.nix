@@ -103,30 +103,11 @@ in
             repositories = [
               {
                 "path" = "/run/media/${config.home.username}/backup/borg";
-                "label" = "backup";
+                "label" = "local";
               }
-            ];
-          };
-        };
 
-        remote = {
-          inherit
-            storage
-            hooks
-            output
-            ;
-
-          retention = {
-            keepDaily = 7;
-            keepWeekly = 4;
-            keepMonthly = 3;
-          };
-
-          location = {
-            patterns = locationPatterns;
-            repositories = [
               {
-                "path" = "ssh://runner.borgbackup/srv/borg/${hostname}";
+                "path" = "ssh://runner.borgbackup/srv/borg/remote/${hostname}";
                 "label" = "remote";
               }
             ];
@@ -137,7 +118,7 @@ in
 
   services.borgmatic = {
     enable = true;
-    frequency = "*-*-* 12:00:00";
+    frequency = "*-*-* 18:00:00";
   };
 
   systemd.user.services.borgmatic.Service.ExecStart = lib.mkForce ''
@@ -167,6 +148,7 @@ in
         "_create-archive" = {
           params = [
             "target"
+            "repo"
             "dry"
           ];
           doc = "Create archive";
@@ -178,6 +160,7 @@ in
               ${config.programs.borgmatic.package}/bin/borgmatic \
                 --config ${config.xdg.configHome}/borgmatic.d/{{ target }}.yaml \
                 {{if dry == "false" { "" } else { "--dry-run" } }} \
+                {{if repo != "" { "--repository "+repo } else { "" } }} \
                 --stats \
                 --verbosity 1 \
                 --list \
@@ -188,6 +171,7 @@ in
         "_prune" = {
           params = [
             "target"
+            "repo"
             "dry"
           ];
           doc = "Prune target";
@@ -195,6 +179,7 @@ in
             ${config.programs.borgmatic.package}/bin/borgmatic \
               --config ${config.xdg.configHome}/borgmatic.d/{{ target }}.yaml \
               {{if dry == "false" { "" } else { "--dry-run" } }} \
+              {{if repo != "" { "--repository "+repo } else { "" } }} \
               --verbosity 1 \
               --syslog-verbosity 1 \
               prune
@@ -204,6 +189,7 @@ in
         "_compact" = {
           params = [
             "target"
+            "repo"
             "dry"
           ];
           doc = "Compact target";
@@ -211,9 +197,25 @@ in
             ${config.programs.borgmatic.package}/bin/borgmatic \
               --config ${config.xdg.configHome}/borgmatic.d/{{ target }}.yaml \
               {{if dry == "false" { "" } else { "--dry-run" } }} \
+              {{if repo != "" { "--repository "+repo } else { "" } }} \
               --verbosity 1 \
               --syslog-verbosity 1 \
               compact
+          '';
+        };
+
+        "_borgmatic" = {
+          params = [
+            "target"
+            "repo"
+            "*args"
+          ];
+          doc = "Borgmatic command helper";
+          run = ''
+            ${config.programs.borgmatic.package}/bin/borgmatic \
+              --config ${config.xdg.configHome}/borgmatic.d/{{ target }}.yaml \
+              {{if repo != "" { "--repository "+repo } else { "" } }} \
+              {{ args }}
           '';
         };
       }
@@ -222,9 +224,12 @@ in
           {
             name = "create-archive-${backup}";
             value = {
-              params = [ ''dry="false"'' ];
+              params = [
+                ''repo=""''
+                ''dry="false"''
+              ];
               doc = "Backup ${backup}";
-              deps = [ ''(_create-archive "${backup}" dry)'' ];
+              deps = [ ''(_create-archive "${backup}" repo dry)'' ];
               run = "";
             };
           }
@@ -232,11 +237,29 @@ in
           {
             name = "prune-compact-${backup}";
             value = {
-              params = [ ''dry="false"'' ];
+              params = [
+                ''repo=""''
+                ''dry="false"''
+              ];
               doc = "Prune and compact ${backup}";
               deps = [
-                ''(_prune "${backup}" dry)''
-                ''(_compact "${backup}" dry)''
+                ''(_prune "${backup}" repo dry)''
+                ''(_compact "${backup}" repo dry)''
+              ];
+              run = "";
+            };
+          }
+
+          {
+            name = "borgmatic-${backup}";
+            value = {
+              params = [
+                ''repo=""''
+                "*args"
+              ];
+              doc = "${backup} borgmatic command";
+              deps = [
+                ''(_borgmatic "${backup}" repo args)''
               ];
               run = "";
             };
