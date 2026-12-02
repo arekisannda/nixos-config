@@ -117,12 +117,8 @@ in
 
   home.packages = with pkgs; [
     alarm-clock-applet
-    anki-bin
-    brave
-    calibre
     cameractrls
     custompkgs.proton-drive
-    discord
     exercism
     farge
     fscrypt-experimental
@@ -133,14 +129,6 @@ in
     imv
     kicad
     krita
-    nixpkgs-unstable.bambu-studio
-    nixpkgs-unstable.claude-agent-acp
-    nixpkgs-unstable.claude-code
-    nixpkgs-unstable.f3d
-    nixpkgs-unstable.just
-    nixpkgs-unstable.openscad-unstable
-    nixpkgs-unstable.proton-vpn
-    nixpkgs-unstable.streamcontroller
     polkit_gnome
     pre-commit
     python314Packages.python-kasa
@@ -152,7 +140,20 @@ in
     vlc
     w3m
     xdg-user-dirs
-    yt-dlp
+
+    nixpkgs-unstable.anki-bin
+    nixpkgs-unstable.antigravity-cli
+    nixpkgs-unstable.bambu-studio
+    nixpkgs-unstable.calibre
+    nixpkgs-unstable.claude-agent-acp
+    nixpkgs-unstable.claude-code
+    nixpkgs-unstable.discord
+    nixpkgs-unstable.f3d
+    nixpkgs-unstable.just
+    nixpkgs-unstable.openscad-unstable
+    nixpkgs-unstable.proton-vpn
+    nixpkgs-unstable.streamcontroller
+    nixpkgs-unstable.yt-dlp
 
     #lsp
     custompkgs.action-languageserver
