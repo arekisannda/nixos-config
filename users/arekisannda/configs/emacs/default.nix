@@ -238,8 +238,8 @@ let
       version = "0.9.9";
       src = fetchGit {
         url = "git@github.com:karthink/gptel.git";
-        ref = "v0.9.9.4";
-        rev = "d221329ee3aa0198ad51c003a8d94b2af3a72dce";
+        ref = "v0.9.9.6";
+        rev = "2b02618b2eba819b996eca7f71bf4dd4b91eb532";
       };
       packageRequires = [
         epkgs.compat
@@ -308,7 +308,7 @@ let
       src = fetchGit {
         url = "git@github.com:arekisannda/om-dash.git";
         ref = "main";
-        rev = "31df3bec4bdde4bd65784bd0e43116fd8eab0239";
+        rev = "9ea3d997ff95b0c9579c5411c4359e516f114c3c";
       };
       files = ''("*.el")'';
       packageRequires = [
@@ -317,6 +317,22 @@ let
         epkgs.s
         epkgs.ts
       ];
+    }
+  );
+
+  phscroll-latest = load-custom-packages (
+    { epkgs }:
+    epkgs.melpaBuild {
+      pname = "phscroll";
+      ename = "phscroll";
+      version = "0.0.1";
+      src = fetchGit {
+        url = "git@github.com:misohena/phscroll.git";
+        ref = "master";
+        rev = "bf7d159f9ecfdbcbdfb8ba1b6a54563ecf7b88df";
+      };
+      files = ''("*.el")'';
+      packageRequires = [ ];
     }
   );
 
@@ -399,6 +415,7 @@ let
       leetcode = leetcode-dev;
       om-dash = om-dash-latest;
       org = org-latest;
+      phscroll = phscroll-latest;
       remoto = remoto-latest;
       shell-maker = shell-maker-latest;
     }
@@ -541,6 +558,7 @@ in
         orgit-forge
         pdf-tools
         persist
+        phscroll
         plantuml-mode
         posframe
         pr-review
