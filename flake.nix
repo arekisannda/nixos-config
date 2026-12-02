@@ -73,10 +73,33 @@
               overlays = lib.attrValues self.overlays;
               config.allowUnfree = true;
             };
+
+          pinFrom =
+            input: names: _final: _prev:
+            let
+              source =
+                if builtins.isString input then
+                  assert lib.assertMsg (
+                    builtins.match "[0-9a-f]{40}" input != null
+                  ) "pinFrom: '${input}' is not a full nixpkgs commit hash";
+                  builtins.fetchTree "github:NixOS/nixpkgs/${input}"
+                else
+                  input;
+              pinned = import source {
+                inherit system;
+                config.allowUnfree = true;
+              };
+            in
+            lib.genAttrs names (name: pinned.${name});
         in
         {
           _module.args.pkgs = mkPackages inputs.nixpkgs;
-          _module.args.nixpkgs-unstable = mkPackages inputs.nixpkgs-unstable;
+          _module.args.nixpkgs-unstable = (mkPackages inputs.nixpkgs-unstable).appendOverlays [
+            (pinFrom "2074cc672349f14240fb7ea90d509e0b643e9dd4" [
+              "bambu-studio"
+              "openscad-unstable"
+            ])
+          ];
           _module.args.nixpkgs-emacs = mkPackages inputs.nixpkgs-emacs;
           _module.args.custompkgs = inputs'.custompkgs.packages;
 
