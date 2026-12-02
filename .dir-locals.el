@@ -11,7 +11,9 @@
                     :home-manager
                     ( :expr "(builtins.getFlake (builtins.toString ./.)).currentSystem.legacyPackages.homeConfigurations.${builtins.getEnv \"USER\"}.${builtins.replaceStrings [\"\n\"] [\"\"] (builtins.readFile /etc/hostname)}.options" )
                     )
-                  )
+                  :diagnostic
+                  ( :suppress [ "sema-primop-removed-prefix" ]
+                    ))
           ))
      ))
  )
