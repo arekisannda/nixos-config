@@ -119,6 +119,7 @@ in
     alarm-clock-applet
     cameractrls
     custompkgs.proton-drive
+    discord
     exercism
     farge
     fscrypt-experimental
@@ -147,7 +148,6 @@ in
     nixpkgs-unstable.calibre
     nixpkgs-unstable.claude-agent-acp
     nixpkgs-unstable.claude-code
-    nixpkgs-unstable.discord
     nixpkgs-unstable.f3d
     nixpkgs-unstable.just
     nixpkgs-unstable.openscad-unstable
