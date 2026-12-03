@@ -69,7 +69,7 @@ in
 
   hardware.fw-fanctrl = {
     enable = true;
-    config = {
+    settings = {
       defaultStrategy = "lazy";
       strategyOnDischarging = "lazy";
     };
