@@ -9,7 +9,7 @@ let
 
   level-format =
     icon:
-    "<span letter_spacing='10368'>${icon}</span><span color='#525153' rise='1500'>⣿</span><span letter_spacing='-20736' rise='1500'>{icon}</span>";
+    "<span letter_spacing='10368'>${icon}</span><span color='#525153' rise='1500'>⣿</span><span letter_spacing='-14720' rise='1500'>{icon}</span>";
 
   level-format-icons = [
     "<span color='#92bb69'>⠀</span>"
