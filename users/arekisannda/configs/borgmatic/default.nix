@@ -17,7 +17,7 @@ in
     enable = true;
     backups =
       let
-        locationPatterns = [
+        patterns = [
           "R ${config.home.homeDirectory}"
           "- ${config.home.homeDirectory}/Books"
           "- ${config.home.homeDirectory}/Music"
@@ -39,79 +39,64 @@ in
           "- ${config.home.homeDirectory}/.local/share/docker/tmp"
         ];
 
-        storage = {
-          encryptionPasscommand = "${pkgs.coreutils}/bin/cat ${config.sops.secrets.borg.path}";
-        };
-
-        hooks = {
-          extraConfig = {
-            commands = [
-              {
-                before = "action";
-                when = [ "create" ];
-                run = [
-                  "${notify-send} -h \"string:synchronous:borg\" --transient -t 5000 \"Borg {repository_label}\" \"Creating backup {repository}\""
-                ];
-              }
-              {
-                after = "action";
-                when = [ "create" ];
-                states = [ "finish" ];
-                run = [
-                  "${notify-send} -h \"string:synchronous:borg\" --transient -t 5000 \"Borg {repository_label}\" \"Completed backup {repository}\""
-                ];
-              }
-              {
-                after = "error";
-                run = [
-                  "${notify-send} -t 5000 \"Borg {repository_label}\" {error}"
-                ];
-              }
+        encryption_passcommand = "${pkgs.coreutils}/bin/cat ${config.sops.secrets.borg.path}";
+        commands = [
+          {
+            before = "action";
+            when = [ "create" ];
+            run = [
+              "${notify-send} -h \"string:synchronous:borg\" --transient -t 5000 \"Borg {repository_label}\" \"Creating backup {repository}\""
             ];
-          };
-        };
-
-        output = {
-          extraConfig = {
-            borg_exit_codes = [
-              {
-                code = 105;
-                treat_as = "warning";
-              }
+          }
+          {
+            after = "action";
+            when = [ "create" ];
+            states = [ "finish" ];
+            run = [
+              "${notify-send} -h \"string:synchronous:borg\" --transient -t 5000 \"Borg {repository_label}\" \"Completed backup {repository}\""
             ];
-          };
-        };
+          }
+          {
+            after = "error";
+            run = [
+              "${notify-send} -t 5000 \"Borg {repository_label}\" {error}"
+            ];
+          }
+        ];
+
+        borg_exit_codes = [
+          {
+            code = 105;
+            treat_as = "warning";
+          }
+        ];
       in
       {
-        backup = {
+        backup.settings = {
           inherit
-            storage
-            hooks
-            output
+            borg_exit_codes
+            commands
+            encryption_passcommand
+            patterns
             ;
 
-          retention = {
-            keepWithin = "3H";
-            keepDaily = 14;
-            keepWeekly = 8;
-            keepMonthly = 12;
-            keepYearly = 2;
-          };
+          keep_within = "3H";
+          keep_daily = 14;
+          keep_weekly = 8;
+          keep_monthly = 12;
+          keep_yearly = 2;
 
-          location = {
-            patterns = locationPatterns;
-            repositories = [
-              {
-                "path" = "/run/media/${config.home.username}/backup/borg";
-                "label" = "local";
-              }
+          repositories = [
+            {
+              "path" = "/run/media/${config.home.username}/backup/borg";
+              "label" = "local";
+            }
 
-              {
-                "path" = "ssh://runner.borgbackup/srv/borg/remote/${hostname}";
-                "label" = "remote";
-              }
-            ];
-          };
+            {
+              "path" = "ssh://runner.borgbackup/srv/borg/remote/${hostname}";
+              "label" = "remote";
+            }
+          ];
         };
       };
   };

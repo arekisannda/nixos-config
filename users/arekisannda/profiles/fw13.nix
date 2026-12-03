@@ -37,6 +37,7 @@ in
   home = { inherit username stateVersion homeDirectory; };
 
   home.pointerCursor = {
+    enable = true;
     name = config.setup.gui.theme.cursor;
     package = pkgs.kdePackages.breeze;
     size = 24;
@@ -80,7 +81,6 @@ in
     (importWithArgs ../configs/themes)
     (importWithArgs ../configs/tmux)
     (importWithArgs ../configs/waybar)
-    (importWithArgs ../configs/wayprompt)
     (importWithArgs ../configs/wireproxy)
     (importWithArgs ../configs/words)
     (importWithArgs ../configs/zathura)
@@ -122,14 +122,15 @@ in
     discord
     exercism
     farge
-    fscrypt-experimental
-    gcr
+    fscrypt
+    gcr_4
     git-remote-gcrypt
     gitleaks
     imagemagick
     imv
     kicad
     krita
+    pinentry-rofi
     polkit_gnome
     pre-commit
     python314Packages.python-kasa

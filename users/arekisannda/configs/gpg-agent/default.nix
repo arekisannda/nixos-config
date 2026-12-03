@@ -1,9 +1,10 @@
 { pkgs, ... }:
 
 let
-  pinentry-bin = "${pkgs.wayprompt}/bin/pinentry-wayprompt";
+  pinentry-bin = "${pkgs.pinentry-rofi}/bin/pinentry-rofi";
 in
 {
+
   services.gpg-agent = {
     enable = true;
     enableZshIntegration = true;

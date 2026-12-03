@@ -15,12 +15,12 @@
       "--inline-info"
       "--bind alt-k:preview-up,alt-j:preview-down,ctrl-u:clear-query"
     ];
-    historyWidgetOptions = [
+    historyWidget.options = [
       "--reverse"
       "--sort"
       "--height=8"
     ];
-    fileWidgetOptions = [
+    fileWidget.options = [
       "--preview 'bat -n --color=always {}'"
       "--bind 'ctrl-/:change-preview-window(down|hidden|)'"
     ];
