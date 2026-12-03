@@ -32,7 +32,7 @@ let
       ename = "activities";
       version = "0.8.0";
       src = fetchGit {
-        url = "git@github.com:alphapapa/activities.el.git";
+        url = "ssh://git@github.com/alphapapa/activities.el.git";
         ref = "master";
         rev = "d735c0f2c714ac98248ee17d765bfa8310201d53";
       };
@@ -47,7 +47,7 @@ let
       ename = "acp";
       version = "0.20.3";
       src = fetchGit {
-        url = "git@github.com:xenodium/acp.el.git";
+        url = "ssh://git@github.com/xenodium/acp.el.git";
         ref = "v0.20.3";
         rev = "041470ecff003630e03f061584d41071c36f0124";
       };
@@ -62,7 +62,7 @@ let
       ename = "agent-shell";
       version = "0.98.4";
       src = fetchGit {
-        url = "git@github.com:xenodium/agent-shell.git";
+        url = "ssh://git@github.com/xenodium/agent-shell.git";
         ref = "v0.98.4";
         rev = "426d57ee074de89432ecf8b41a7b71a9ec685c37";
       };
@@ -80,7 +80,7 @@ let
       ename = "cape";
       version = "2.9.0";
       src = fetchGit {
-        url = "git@github.com:minad/cape.git";
+        url = "ssh://git@github.com/minad/cape.git";
         ref = "2.9";
         rev = "f0135abaf95a22b9fb2c951751a5d0733ce61bbd";
       };
@@ -95,7 +95,7 @@ let
       ename = "corfu";
       version = "2.14.0";
       src = fetchGit {
-        url = "git@github.com:minad/corfu.git";
+        url = "ssh://git@github.com/minad/corfu.git";
         ref = "2.14";
         rev = "75be36fe63e78c63ac71c32039ab07836bd532ac";
       };
@@ -110,7 +110,7 @@ let
       pname = "doom-themes";
       version = "2.3.1";
       src = fetchGit {
-        url = "git@github.com:doomemacs/themes.git";
+        url = "ssh://git@github.com/doomemacs/themes.git";
         ref = "master";
         rev = "a59202912ad55014e53a685eee6cd94130bdd4fd";
       };
@@ -126,7 +126,7 @@ let
       ename = "eglot-booster";
       version = "0.1.0";
       src = fetchGit {
-        url = "git@github.com:jdtsmith/eglot-booster.git";
+        url = "ssh://git@github.com/jdtsmith/eglot-booster.git";
         ref = "main";
         rev = "cab7803c4f0adc7fff9da6680f90110674bb7a22";
       };
@@ -139,7 +139,7 @@ let
 
     let
       excalidrawSrc = fetchGit {
-        url = "git@github.com:excalidraw/excalidraw.git";
+        url = "ssh://git@github.com/excalidraw/excalidraw.git";
         ref = "v0.18.1";
         rev = "a2ec2889babf7d2295469c6d90ebe77fae57df84";
         shallow = true;
@@ -161,7 +161,7 @@ let
       pname = "excali";
       version = "0.2.0";
       src = fetchGit {
-        url = "git@github.com:yibie/excali-mode.git";
+        url = "ssh://git@github.com/yibie/excali-mode.git";
         ref = "v0.2.0";
         rev = "98480be4ea08836155a052796de02dd49c03226e";
       };
@@ -222,7 +222,7 @@ let
       ename = "exercism";
       version = "0.1.0";
       src = fetchGit {
-        url = "git@github.com:arekisannda/exercism.el.git";
+        url = "ssh://git@github.com/arekisannda/exercism.el.git";
         ref = "main";
         rev = "5dfc236cc440d7084a5ce5240438a8f253c18327";
       };
@@ -237,7 +237,7 @@ let
       ename = "gptel";
       version = "0.9.9";
       src = fetchGit {
-        url = "git@github.com:karthink/gptel.git";
+        url = "ssh://git@github.com/karthink/gptel.git";
         ref = "v0.9.9.6";
         rev = "2b02618b2eba819b996eca7f71bf4dd4b91eb532";
       };
@@ -255,7 +255,7 @@ let
       ename = "lazytab";
       version = "0.1.0";
       src = fetchGit {
-        url = "git@github.com:karthink/lazytab.git";
+        url = "ssh://git@github.com/karthink/lazytab.git";
         ref = "master";
         rev = "1cc4969c81cfa5ca87db598417c4193ada1470e4";
       };
@@ -270,7 +270,7 @@ let
       ename = "leetcode";
       version = "0.1.28";
       src = fetchGit {
-        url = "git@github.com:arekisannda/leetcode.el.git";
+        url = "ssh://git@github.com/arekisannda/leetcode.el.git";
         ref = "feature/use-question-list-v2";
         rev = "65313d6144b8d15bb42b2ca8e11c7e21f284d6fe";
       };
@@ -306,7 +306,7 @@ let
       ename = "om-dash";
       version = "0.7.0";
       src = fetchGit {
-        url = "git@github.com:arekisannda/om-dash.git";
+        url = "ssh://git@github.com/arekisannda/om-dash.git";
         ref = "main";
         rev = "9ea3d997ff95b0c9579c5411c4359e516f114c3c";
       };
@@ -327,7 +327,7 @@ let
       ename = "phscroll";
       version = "0.0.1";
       src = fetchGit {
-        url = "git@github.com:misohena/phscroll.git";
+        url = "ssh://git@github.com/misohena/phscroll.git";
         ref = "master";
         rev = "bf7d159f9ecfdbcbdfb8ba1b6a54563ecf7b88df";
       };
@@ -343,7 +343,7 @@ let
       ename = "remoto";
       version = "2.9.1";
       src = fetchGit {
-        url = "git@github.com:agzam/remoto.el.git";
+        url = "ssh://git@github.com/agzam/remoto.el.git";
         ref = "2.9.1";
         rev = "3fccf0c0384f32108758323f1691f6dda3c164c9";
       };
@@ -360,7 +360,7 @@ let
       ename = "scad-dbus";
       version = "0.1.0";
       src = fetchGit {
-        url = "git@github.com:Lenbok/scad-dbus.git";
+        url = "ssh://git@github.com/Lenbok/scad-dbus.git";
         ref = "v0.1";
         rev = "143768dc769f74e5c5c396a75529bb17202f9e1a";
       };
@@ -378,7 +378,7 @@ let
       ename = "shell-maker";
       version = "0.98.3";
       src = fetchGit {
-        url = "git@github.com:xenodium/shell-maker.git";
+        url = "ssh://git@github.com/xenodium/shell-maker.git";
         ref = "v0.98.3";
         rev = "cba42efd503bbdf19a7244b9119efd8764e99ecb";
       };
@@ -392,7 +392,7 @@ let
       pname = "windex";
       version = "0.0.12";
       src = fetchGit {
-        url = "git@github.com:arekisannda/emacs-windex.git";
+        url = "ssh://git@github.com/arekisannda/emacs-windex.git";
         ref = "v0.0.12";
         rev = "4d5b058558a2d183c468f7aef0055aff4a63d75b";
       };
