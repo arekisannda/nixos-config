@@ -2,31 +2,15 @@ import? '.just/base.just'
 
 mod? nix '.just/nix.just'
 
-_just_root_dir := justfile_directory()
-_just_mod_dir := _just_root_dir / ".just"
-
 nix := require('nix')
-
-[confirm("Remove the existing module directory?")]
-_remove-mod-dir:
-    @rm -rf {{ quote(_just_mod_dir) }}
 
 [doc('Update just modules')]
 update:
-    #!/usr/bin/env bash
-    set -euo pipefail
+    {{ nix }} run --refresh github:arekisannda/templates#init-just -- --update
 
-    tmp=$(mktemp -d)
-    trap 'rm -rf "$tmp"' EXIT
-
-    {{ nix }} flake --refresh new -t github:arekisannda/templates#flake "$tmp/t"
-
-    if [ -d {{ quote(_just_mod_dir) }} ]; then
-        {{ just }} _remove-mod-dir
-    fi
-
-    cp -r "$tmp/t/.just" {{ quote(_just_mod_dir) }}
-    chmod -R u+w {{ quote(_just_mod_dir) }}
+[doc('Run lint checks')]
+lint:
+    @pre-commit run --all-files
 
 nixos-rebuild := require('nixos-rebuild')
 nix-collect-garbage := require('nix-collect-garbage')
@@ -38,7 +22,7 @@ host := env('HOST', `cat /etc/hostname`)
 
 [group('nixos')]
 _rebuild-target-list:
-    @basename -s .nix {{ _just_root_dir }}/hardware/*
+    @basename -s .nix {{ justfile_directory() }}/hardware/*
 
 [group('nixos')]
 _get-target-hostname target:
@@ -116,7 +100,7 @@ rebuild-home-test: (_rebuild-home "true")
 
 [group('iso')]
 _build-iso-list:
-    @basename -s .nix {{ _just_root_dir }}/iso/*
+    @basename -s .nix {{ justfile_directory() }}/iso/*
 
 [group('iso')]
 _build-iso target dry:
@@ -147,7 +131,3 @@ build-iso target="": (_build-iso target "false")
 [metadata('emacs', 'target', 'completion', 'completing-read', 'ISO target:')]
 [metadata('emacs', 'target', 'completion-source', 'shell', 'just', '_build-iso-list')]
 build-iso-test target="": (_build-iso target "true")
-
-[doc('Run pre-commit')]
-lint:
-    @pre-commit run --all-files

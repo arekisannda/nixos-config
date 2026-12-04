@@ -2,8 +2,8 @@
 # this file out of sync with the template. Add project-specific recipes to the
 # project’s justfile instead, or change the template upstream.
 #
-# Source:  github:arekisannda/templates#flake
-# Update:  nix flake --refresh -t github:arekisannda/templates#flake
+# Source:  github:arekisannda/templates (tools/just)
+# Update:  just update
 
 set default-list := true
 

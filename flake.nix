@@ -119,6 +119,14 @@
             shellHook = "";
           };
 
+          apps.setup = {
+            type = "app";
+            program = pkgs.writeShellScriptBin "setup" ''
+              nix run github:arekisannda/templates#init-just -- nix --force
+              nix run github:arekisannda/templates#init-pre-commit -- nix --force
+            '';
+          };
+
           apps.format = {
             type = "app";
             program = toString (
