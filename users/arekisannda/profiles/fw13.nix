@@ -99,6 +99,10 @@ in
     LSP_USE_PLISTS = "true";
   };
 
+  systemd.user.sessionVariables = {
+    GTK_THEME = config.setup.gui.theme.gtk;
+  };
+
   home.file =
     let
       session-vars-file = "${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh";
