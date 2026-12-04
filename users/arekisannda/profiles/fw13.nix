@@ -110,7 +110,6 @@ in
     };
 
   sops.secrets.yt-dlp-cookies.key = "applications/yt-dlp/cookies";
-  services.gnome-keyring.enable = true;
   services.protonmail-bridge.enable = true;
   services.protonmail-bridge.extraPackages = with pkgs; [ gnome-keyring ];
   services.tailscale-systray.enable = true;

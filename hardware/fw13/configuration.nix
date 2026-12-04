@@ -115,16 +115,18 @@ in
   '';
 
   security.pam.services.sudo.fprintAuth = false;
-  security.pam.services.login.fprintAuth = false;
   security.pam.services.polkit-1.fprintAuth = false;
   security.pam.services.swaylock.fprintAuth = true;
   security.pam.services.hyprlock.fprintAuth = false;
   security.pam.services.greetd.fprintAuth = false;
-  security.pam.services.greetd.enableGnomeKeyring = true;
-  security.pam.services.greetd.gnupg = {
-    enable = true;
-    noAutostart = true;
-    storeOnly = true;
+  security.pam.services.login = {
+    fprintAuth = false;
+    enableGnomeKeyring = true;
+    gnupg = {
+      enable = true;
+      storeOnly = true;
+      noAutostart = true;
+    };
   };
 
   security.tpm2 = {
@@ -140,6 +142,8 @@ in
     enable = true;
     driver = pkgs.libfprint-2-tod1-goodix;
   };
+  services.gnome.gnome-keyring.enable = true;
+  services.gnome.gcr-ssh-agent.enable = false;
   services.fwupd.enable = true;
   services.libinput.enable = true;
   services.printing.enable = true;
