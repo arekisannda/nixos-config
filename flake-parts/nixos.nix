@@ -1,4 +1,4 @@
-args:
+{ ... }:
 
 {
   self,
@@ -30,7 +30,6 @@ let
     inputs.nixpkgs.lib.nixosSystem {
       specialArgs = {
         nixos-hardware = inputs.nixos-hardware.nixosModules;
-        stateVersion = args.stateVersion;
         hardwareName = hardwareName;
         usersConfig =
           defaultsUsersConfig // (if builtins.pathExists usersPath then import usersPath else { });

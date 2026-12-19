@@ -42,20 +42,12 @@
         "aarch64-darwin"
       ];
 
-      imports =
-        map
-          (
-            e:
-            import e {
-              stateVersion = "26.05";
-            }
-          )
-          [
-            ./flake-parts/overlays.nix
-            ./flake-parts/nixos.nix
-            ./flake-parts/home-manager.nix
-            ./flake-parts/iso.nix
-          ];
+      imports = map (e: import e { }) [
+        ./flake-parts/overlays.nix
+        ./flake-parts/nixos.nix
+        ./flake-parts/home-manager.nix
+        ./flake-parts/iso.nix
+      ];
 
       perSystem =
         {

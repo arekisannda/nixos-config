@@ -3,7 +3,6 @@
   pkgs,
   nixpkgs-unstable,
   custompkgs,
-  stateVersion,
   ...
 }@attr:
 
@@ -34,7 +33,10 @@ in
     };
   };
 
-  home = { inherit username stateVersion homeDirectory; };
+  home = {
+    inherit username homeDirectory;
+    stateVersion = "26.05";
+  };
 
   home.pointerCursor = {
     enable = true;

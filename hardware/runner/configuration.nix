@@ -9,7 +9,6 @@
   config,
   pkgs,
   nixos-hardware,
-  stateVersion,
   ...
 }:
 
@@ -40,7 +39,6 @@ in
   boot.kernelPackages = pkgs.linuxPackages;
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.initrd.systemd.enable = true;
 
   boot.kernelParams = [
     # There seems to be an issue with panel self-refresh (PSR) that
@@ -126,5 +124,5 @@ in
     disko
   ];
 
-  system.stateVersion = stateVersion;
+  system.stateVersion = "26.05";
 }

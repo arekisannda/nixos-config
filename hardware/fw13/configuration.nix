@@ -7,7 +7,6 @@
 {
   pkgs,
   lib,
-  stateVersion,
   nixos-hardware,
   ...
 }:
@@ -169,5 +168,5 @@ in
   # accidentally delete configuration.nix.
   # system.copySystemConfiguration = true;
 
-  system.stateVersion = stateVersion;
+  system.stateVersion = "26.05";
 }

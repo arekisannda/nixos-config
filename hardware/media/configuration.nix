@@ -8,7 +8,6 @@
   config,
   pkgs,
   nixos-hardware,
-  stateVersion,
   ...
 }:
 
@@ -59,7 +58,6 @@ in
     "iwlwifi"
     "sdhci_pci"
   ];
-  boot.initrd.systemd.enable = true;
   boot.swraid.enable = true;
   boot.swraid.mdadmConf = "MAILADDR root";
 
@@ -120,5 +118,5 @@ in
 
   environment.systemPackages = [ ];
 
-  system.stateVersion = stateVersion;
+  system.stateVersion = "26.05";
 }

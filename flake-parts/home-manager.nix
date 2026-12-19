@@ -1,4 +1,4 @@
-args:
+{ ... }:
 
 {
   self,
@@ -106,7 +106,6 @@ in
                     utils
                     ;
                   hostname = profile;
-                  stateVersion = args.stateVersion;
                   username = user;
                 };
               };
