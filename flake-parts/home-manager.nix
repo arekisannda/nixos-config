@@ -58,7 +58,10 @@ in
       ];
 
       sops = {
-        defaultSopsFile = "${inputs.secrets}/secrets/${username}.yaml";
+        defaultSopsFile = builtins.path {
+          path = "${inputs.secrets}/secrets/${username}.yaml";
+          name = "${username}-secrets.yaml";
+        };
         validateSopsFiles = false;
 
         gnupg.home = "/home/${username}/.gnupg";

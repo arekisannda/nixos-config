@@ -123,7 +123,10 @@ in
     { hardwareName, ... }:
     {
       sops = {
-        defaultSopsFile = "${inputs.secrets}/secrets/${hardwareName}.yaml";
+        defaultSopsFile = builtins.path {
+          path = "${inputs.secrets}/secrets/${hardwareName}.yaml";
+          name = "${hardwareName}-secrets.yaml";
+        };
 
         age = {
           sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
