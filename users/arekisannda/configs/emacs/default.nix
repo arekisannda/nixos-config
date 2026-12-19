@@ -45,11 +45,11 @@ let
     epkgs.melpaBuild {
       pname = "acp";
       ename = "acp";
-      version = "0.20.3";
+      version = "0.21.1";
       src = fetchGit {
         url = "ssh://git@github.com/xenodium/acp.el.git";
-        ref = "v0.20.3";
-        rev = "041470ecff003630e03f061584d41071c36f0124";
+        ref = "v0.21.1";
+        rev = "d88257acea098a4777366a42c177a27f0b2ca103";
       };
       packageRequires = [ ];
     }
@@ -60,11 +60,11 @@ let
     epkgs.melpaBuild {
       pname = "agent-shell";
       ename = "agent-shell";
-      version = "0.98.4";
+      version = "1.0.8";
       src = fetchGit {
         url = "ssh://git@github.com/xenodium/agent-shell.git";
-        ref = "v0.98.4";
-        rev = "426d57ee074de89432ecf8b41a7b71a9ec685c37";
+        ref = "v1.0.8";
+        rev = "439f06176ce7429fd29405fa7766b8fddaeecce7";
       };
       packageRequires = [
         shell-maker-latest
@@ -308,13 +308,14 @@ let
       src = fetchGit {
         url = "ssh://git@github.com/arekisannda/om-dash.git";
         ref = "main";
-        rev = "9ea3d997ff95b0c9579c5411c4359e516f114c3c";
+        rev = "930ddbd7eb6e55748431e0bd70a5b7d52e5cf231";
       };
       files = ''("*.el")'';
       packageRequires = [
         epkgs.let-alist
         epkgs.org-ql
         epkgs.s
+        epkgs.transient
         epkgs.ts
       ];
     }
@@ -376,11 +377,11 @@ let
     epkgs.melpaBuild {
       pname = "shell-maker";
       ename = "shell-maker";
-      version = "0.98.3";
+      version = "0.98.5";
       src = fetchGit {
         url = "ssh://git@github.com/xenodium/shell-maker.git";
-        ref = "v0.98.3";
-        rev = "cba42efd503bbdf19a7244b9119efd8764e99ecb";
+        ref = "v0.98.5";
+        rev = "20133f90d857350eb4861aac6195a3a4b7e901b7";
       };
       packageRequires = [ ];
     }
