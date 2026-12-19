@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, nixpkgs-unstable, ... }:
 
 let
   signals = import ./signals.nix;
@@ -238,18 +238,25 @@ in
       signal = signals.custom-sunset;
     };
 
-  custom-vpn = {
-    interval = 5;
-    return-type = "json";
-    tooltip = true;
-    exec = "$HOME/.config/sway/scripts/vpn.sh";
-    format = "{icon}";
-    format-icons = {
-      secure = "";
-      insecure = "";
+  custom-vpn =
+    let
+      notify-send = "${pkgs.libnotify}/bin/notify-send";
+      curl = "${pkgs.curl}/bin/curl";
+    in
+    {
+      interval = 5;
+      return-type = "json";
+      tooltip = true;
+      exec = "$HOME/.config/sway/scripts/vpn.sh";
+      format = "{icon}";
+      format-icons = {
+        secure = "";
+        insecure = "";
+      };
+      on-click = "${nixpkgs-unstable.proton-vpn}/bin/protonvpn-app";
+      on-click-middle = ''${notify-send} -h "string:synchronous:vpn" --transient "IP" "$(${curl} https://ip.me)"'';
+      signal = signals.custom-vpn;
     };
-    signal = signals.custom-vpn;
-  };
 
   custom-focus-follows-mouse =
     let

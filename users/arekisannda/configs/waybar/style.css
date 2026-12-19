@@ -251,7 +251,6 @@ window#waybar {
 
 #idle_inhibitor.activated,
 #custom-sunset.on,
-#custom-vpn.secure,
 #custom-focus-follows-mouse.on,
 #custom-bluetooth-device-airloop.connected,
 #custom-bluetooth-device-1000XM5.connected,
@@ -269,6 +268,10 @@ window#waybar {
 #custom-bluetooth-device-C710N.disconnected,
 #custom-builtin-keyboard-fw13.disabled {
   color: @theme_selected_bg_color;
+}
+
+#custom-vpn.secure {
+  color: @success_color;
 }
 
 #custom-mic.off {
