@@ -19,6 +19,7 @@ let
 
   importFeatures = utils.modules.addFeatures [
     "remote-edit"
+    "tailscale"
   ];
 
   importUsers = utils.users.addUsers users;

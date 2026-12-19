@@ -89,20 +89,29 @@
     '';
   };
 
-  networking.firewall = {
-    extraCommands = ''
-      iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 8096
-      iptables -t nat -A PREROUTING -p tcp --dport 443 -j REDIRECT --to-port 8920
-    '';
+  networking.nftables = {
+    tables.jellyfin-redirect = {
+      family = "inet";
+      content = ''
+        chain prerouting {
+          type nat hook prerouting priority dstnat; policy accept;
+          tcp dport 80 redirect to :8096
+          tcp dport 443 redirect to :8920
+        }
+      '';
+    };
+  };
 
+  networking.firewall = {
     allowedTCPPorts = [
       80
       443
+      8096
+      8920
     ];
     allowedUDPPorts = [
       80
       443
     ];
   };
-
 }
