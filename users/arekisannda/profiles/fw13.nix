@@ -190,9 +190,11 @@ in
     gcc
     gdb
     ghostscript
+    glances
     gnumake
     gnuplot
     go
+    gvisor
     lldb
     mermaid-cli
     meson
@@ -203,10 +205,12 @@ in
     nixfmt
     nodejs
     octave
+    opentofu
     prettier
     ruff
     shfmt
     strace
+    tack
     tlaplus
     treefmt
     uv

@@ -9,6 +9,7 @@ sorting-method:      "fzf";
 drun-display-format: "{name}";
 kb-custom-1:         "Alt+Return";
 kb-custom-2:         "Alt+Shift+Return";
+run-command:         "sh -c '{cmd}'";
 }
 
 /*****----- Global Properties -----*****/
