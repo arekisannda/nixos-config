@@ -6,7 +6,7 @@
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     nixpkgs-emacs.url = "github:NixOS/nixpkgs/ddb397fda8b255035d717e1d2b9170f57a8edfc7";
 
-    nixpkgs-iso.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs-iso.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-iso-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
     secrets.url = "git+ssh://git@github.com/arekisannda/nixos-secrets.git?ref=main&shallow=1";
