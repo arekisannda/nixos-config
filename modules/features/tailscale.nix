@@ -4,7 +4,7 @@
   services.tailscale = {
     enable = true;
     extraSetFlags = [
-      "--accept-dns=false"
+      "--accept-dns=true"
       "--accept-routes"
       "--exit-node="
     ];
