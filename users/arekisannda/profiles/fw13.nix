@@ -157,13 +157,14 @@ in
     nixpkgs-unstable.f3d
     nixpkgs-unstable.just
     nixpkgs-unstable.openscad-unstable
-    nixpkgs-unstable.proton-vpn
+    nixpkgs-unstable.proton-vpn-cli
     nixpkgs-unstable.streamcontroller
     nixpkgs-unstable.yt-dlp
 
     #lsp
     custompkgs.action-languageserver
     nixpkgs-unstable.bash-language-server
+    nixpkgs-unstable.c3-lsp
     nixpkgs-unstable.cmake-language-server
     nixpkgs-unstable.emacs-lsp-booster
     nixpkgs-unstable.gopls
@@ -182,6 +183,7 @@ in
     nixpkgs-unstable.zls
 
     bear
+    c3c
     clang-tools
     cmake
     cppman

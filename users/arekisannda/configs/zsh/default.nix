@@ -83,7 +83,16 @@
             p10k segment -b blue -f white -t "($DEV_SHELL)"
           }
         '';
+
+        nix_which = lib.mkOrder 1000 ''
+          nixwhich() {
+            ${pkgs.coreutils-full}/bin/readlink -f "$(type -P "$1" 2>/dev/null || whence -p "$1")";
+          }
+        '';
       in
-      lib.mkMerge [ dev_shell_prompt ];
+      lib.mkMerge [
+        dev_shell_prompt
+        nix_which
+      ];
   };
 }

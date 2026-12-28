@@ -38,9 +38,9 @@ let
       modules = [
         self.homeModules.userOptions
         self.homeModules.sops
-        self.homeModules.flatpak
         (import "${usersDir}/${user}/profiles/${profile}.nix")
-      ];
+      ]
+      ++ pkgs.lib.optional pkgs.stdenv.isLinux self.homeModules.flatpak;
     });
 in
 {
