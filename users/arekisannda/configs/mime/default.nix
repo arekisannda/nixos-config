@@ -13,10 +13,10 @@
       "audio/flac" = [ "mpv.desktop" ];
       "audio/mpeg" = [ "mpv.desktop" ];
       "audio/ogg" = [ "mpv.desktop" ];
-      "image/gif" = [ "imv.desktop" ];
-      "image/jpeg" = [ "imv.desktop" ];
-      "image/png" = [ "imv.desktop" ];
-      "image/webp" = [ "imv.desktop" ];
+      "image/gif" = [ "swayimg.desktop" ];
+      "image/jpeg" = [ "swayimg.desktop" ];
+      "image/png" = [ "swayimg.desktop" ];
+      "image/webp" = [ "swayimg.desktop" ];
       "inode/directory" = [ "pcmanfm.desktop" ];
       "message/rfc822" = [ "thunderbird.desktop" ];
       "text/html" = [ "firefox.desktop" ];

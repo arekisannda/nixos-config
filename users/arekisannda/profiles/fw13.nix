@@ -132,7 +132,6 @@ in
     git-remote-gcrypt
     gitleaks
     imagemagick
-    imv
     kicad
     krita
     pinentry-rofi
@@ -141,6 +140,7 @@ in
     python314Packages.python-kasa
     readability-cli
     steam
+    swayimg
     thunderbird
     transmission_4-gtk
     vial

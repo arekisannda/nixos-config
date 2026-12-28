@@ -68,7 +68,7 @@
         "pkill *"
         "cp *"
         "zathura *"
-        "imv *"
+        "swayimg *"
         "mpv *"
         "yt-dlp *"
         "pass *"
