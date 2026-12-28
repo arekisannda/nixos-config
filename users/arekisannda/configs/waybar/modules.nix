@@ -1,4 +1,4 @@
-{ pkgs, nixpkgs-unstable, ... }:
+{ pkgs, ... }:
 
 let
   signals = import ./signals.nix;
@@ -242,6 +242,12 @@ in
     let
       notify-send = "${pkgs.libnotify}/bin/notify-send";
       curl = "${pkgs.curl}/bin/curl";
+      grep = "${pkgs.gnugrep}/bin/grep";
+      echo = "${pkgs.coreutils-full}/bin/echo";
+      nmcli = "${pkgs.networkmanager}/bin/nmcli";
+      vpn_id = ''
+        ${nmcli} -e no -g TYPE,ACTIVE,NAME connection show | ${grep} -oP '^(wireguard|vpn):yes:\K.*' || ${echo} "Not Secured"
+      '';
     in
     {
       interval = 5;
@@ -253,8 +259,7 @@ in
         secure = "";
         insecure = "";
       };
-      on-click = "${nixpkgs-unstable.proton-vpn}/bin/protonvpn-app";
-      on-click-middle = ''${notify-send} -h "string:synchronous:vpn" --transient "IP" "$(${curl} https://ip.me)"'';
+      on-click = ''${notify-send} -h "string:synchronous:vpn" --transient "$(${vpn_id})" "$(${curl} https://ip.me)"'';
       signal = signals.custom-vpn;
     };
 
