@@ -12,11 +12,11 @@
         "swaydm": "swaydm"
       },
       "locked": {
-        "lastModified": 1790898086,
-        "narHash": "sha256-hFGsIdjw98O4acnx+Yie3N04PMRjOYciD6wzmkrwiRI=",
+        "lastModified": 1798822816,
+        "narHash": "sha256-qOl7GSlqcR20pb3ZAc3F4zocj64fti2fVfNyl8zGmxM=",
         "owner": "arekisannda",
         "repo": "nixos-packages",
-        "rev": "984ce0c95cc8737c8c153f41eaec9ee94414890f",
+        "rev": "a240afcb052e8b3e150302d9f66e62e53d0957e1",
         "type": "github"
       },
       "original": {
@@ -334,10 +334,10 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1792619945,
-        "narHash": "sha256-HP6PdYhWJnCtqTrtUPchZAkzZY/SSXuR8aBQlMbPPCg=",
+        "lastModified": 1798523097,
+        "narHash": "sha256-qv/t0ByoEwmoqA/nmmJ437PHgu5Y/URt9fWj+SY4H5g=",
         "ref": "main",
-        "rev": "f67ff1c80a256ac55a68b5ff6bc76eefa51343bf",
+        "rev": "c2ed9b181a62b18a0a27524892656080ecdfebeb",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/arekisannda/nixos-secrets.git"
