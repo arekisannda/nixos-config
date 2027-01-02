@@ -82,6 +82,7 @@ in
     (importWithArgs ../configs/swayr)
     (importWithArgs ../configs/themes)
     (importWithArgs ../configs/tmux)
+    (importWithArgs ../configs/vpn)
     (importWithArgs ../configs/waybar)
     (importWithArgs ../configs/wireproxy)
     (importWithArgs ../configs/words)
@@ -123,7 +124,10 @@ in
   home.packages = with pkgs; [
     alarm-clock-applet
     cameractrls
+    custompkgs.grimshot
+    custompkgs.pikvm-util
     custompkgs.proton-drive
+    custompkgs.proxy-shell
     discord
     exercism
     farge
@@ -157,7 +161,6 @@ in
     nixpkgs-unstable.f3d
     nixpkgs-unstable.just
     nixpkgs-unstable.openscad-unstable
-    nixpkgs-unstable.proton-vpn-cli
     nixpkgs-unstable.streamcontroller
     nixpkgs-unstable.yt-dlp
 

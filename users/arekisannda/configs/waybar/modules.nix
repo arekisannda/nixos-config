@@ -238,30 +238,19 @@ in
       signal = signals.custom-sunset;
     };
 
-  custom-vpn =
-    let
-      notify-send = "${pkgs.libnotify}/bin/notify-send";
-      curl = "${pkgs.curl}/bin/curl";
-      grep = "${pkgs.gnugrep}/bin/grep";
-      echo = "${pkgs.coreutils-full}/bin/echo";
-      nmcli = "${pkgs.networkmanager}/bin/nmcli";
-      vpn_id = ''
-        ${nmcli} -e no -g TYPE,ACTIVE,NAME connection show | ${grep} -oP '^(wireguard|vpn):yes:\K.*' || ${echo} "Not Secured"
-      '';
-    in
-    {
-      interval = 5;
-      return-type = "json";
-      tooltip = true;
-      exec = "$HOME/.config/sway/scripts/vpn.sh";
-      format = "{icon}";
-      format-icons = {
-        secure = "";
-        insecure = "";
-      };
-      on-click = ''${notify-send} -h "string:synchronous:vpn" --transient "$(${vpn_id})" "$(${curl} https://ip.me)"'';
-      signal = signals.custom-vpn;
+  custom-vpn = {
+    interval = 5;
+    return-type = "json";
+    tooltip = true;
+    exec = "vpn waybar";
+    format = "{icon}";
+    format-icons = {
+      secure = "";
+      insecure = "";
     };
+    on-click = "vpn ip";
+    signal = signals.custom-vpn;
+  };
 
   custom-focus-follows-mouse =
     let

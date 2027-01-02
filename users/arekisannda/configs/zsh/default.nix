@@ -88,11 +88,25 @@
           nixwhich() {
             ${pkgs.coreutils-full}/bin/readlink -f "$(type -P "$1" 2>/dev/null || whence -p "$1")";
           }
+          compdef '_command_names -e' nixwhich
         '';
+
+        awake = lib.mkOrder 1000 ''
+          awake() {
+            if [[ $1 == <-> ]]; then
+              systemd-inhibit --what=idle:sleep --why="Waiting for $1" tail --pid=$1 -f /dev/null
+            else
+              systemd-inhibit --what=idle:sleep --why="$*" "$@"
+             fi
+          }
+          compdef _precommand awake
+        '';
+
       in
       lib.mkMerge [
         dev_shell_prompt
         nix_which
+        awake
       ];
   };
 }
