@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 let
   signals = import ./signals.nix;
@@ -84,7 +84,17 @@ in
     return-type = "json";
     format = "{}";
     tooltip = true;
-    exec = "$HOME/.config/sway/scripts/waybar-mode-clock.sh";
+    exec = lib.getExe (
+      pkgs.writeShellApplication {
+        name = "waybar-mode-clock";
+        runtimeInputs = with pkgs; [
+          coreutils
+          jq
+          sway
+        ];
+        text = builtins.readFile ./scripts/waybar-mode-clock.sh;
+      }
+    );
     on-click = "${pkill} rofi || ${sm} 'exec $menu'";
     signal = signals.custom-mode-clock;
   };

@@ -17,6 +17,7 @@ let
     "base"
     "amd"
     "ssh"
+    "regreet"
     "sway"
     "pipewire"
     "docker"
@@ -113,20 +114,31 @@ in
     });
   '';
 
-  security.pam.services.sudo.fprintAuth = false;
-  security.pam.services.polkit-1.fprintAuth = false;
-  security.pam.services.swaylock.fprintAuth = true;
-  security.pam.services.hyprlock.fprintAuth = false;
-  security.pam.services.greetd.fprintAuth = false;
-  security.pam.services.login = {
-    fprintAuth = false;
-    enableGnomeKeyring = true;
-    gnupg = {
-      enable = true;
-      storeOnly = true;
-      noAutostart = true;
+  security.pam.services =
+    let
+      gnupg = {
+        enable = true;
+        storeOnly = true;
+        noAutostart = true;
+      };
+    in
+    {
+      sudo.fprintAuth = false;
+      polkit-1.fprintAuth = false;
+      swaylock.fprintAuth = true;
+      hyprlock.fprintAuth = false;
+      greetd = {
+        fprintAuth = false;
+        enableGnomeKeyring = true;
+        inherit gnupg;
+      };
+      login = {
+        fprintAuth = false;
+        enableGnomeKeyring = true;
+        inherit gnupg;
+      };
+
     };
-  };
 
   security.tpm2 = {
     enable = true;
