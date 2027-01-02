@@ -20,6 +20,8 @@ fzf := require('fzf')
 user := env('USER')
 host := env('HOST', `cat /etc/hostname`)
 
+limits := "--max-jobs 2 --cores 4"
+
 [group('nixos')]
 _rebuild-target-list:
     @basename -s .nix {{ justfile_directory() }}/hardware/*
@@ -44,6 +46,7 @@ _rebuild-target target dry:
     fi
 
     {{ nixos-rebuild }} --sudo {{ if dry == "true" { "dry-build" } else { "switch" } }} \
+    {{ limits }} \
     --show-trace \
     --target-host "$({{ just }} _get-target-hostname ${target})" \
     --flake /etc/nixos#$target
@@ -62,7 +65,9 @@ rebuild-target-test target="": (_rebuild-target target "true")
 
 [group('nixos')]
 _rebuild-nixos dry:
-    {{ nixos-rebuild }} --sudo {{ if dry == "true" { "dry-build" } else { "switch" } }} --show-trace --flake /etc/nixos#{{ host }}
+    {{ nixos-rebuild }} --sudo {{ if dry == "true" { "dry-build" } else { "switch" } }} \
+        {{ limits }} \
+        --show-trace --flake /etc/nixos#{{ host }}
 
 [doc('Build NixOS configurations')]
 [group('nixos')]
@@ -88,7 +93,9 @@ collect-garbage-test: (_collect-garbage "true")
 
 [group('home-manager')]
 _rebuild-home dry:
-    {{ nix }} {{ if dry == "true" { "build --dry-run" } else { "run" } }} --show-trace /etc/nixos#homeConfigurations.{{ user }}.{{ host }}.activationPackage
+    {{ nix }} {{ if dry == "true" { "build --dry-run" } else { "run" } }} \
+        {{ limits }} \
+        --show-trace /etc/nixos#homeConfigurations.{{ user }}.{{ host }}.activationPackage
 
 [doc('Build home configurations')]
 [group('home-manager')]
@@ -117,7 +124,10 @@ _build-iso target dry:
         exit 1
     fi
 
-    {{ nix }} build {{ if dry == "true" { "--dry-run" } else { "" } }} --show-trace /etc/nixos#images.$target -o "result/${target}"
+    {{ nix }} build {{ if dry == "true" { "--dry-run" } else { "" } }} \
+        {{ limits }} \
+        --show-trace /etc/nixos#images.$target \
+        -o "result/${target}"
     echo "{{ if dry == "true" { "Test build" } else { "Built" } }} ${target}"
 
 [doc('Build ISO configurations')]
