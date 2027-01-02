@@ -54,7 +54,7 @@ writeShellApplication {
         ;;
       (ip)
         notify "$(active_vpns || echo "Not Secured")" \
-          "$(curl -fsS --max-time 10 https://ip.me 2>&1)"
+          "$(curl -fsS --max-time 10 https://ip.me 2>&1)"$'\n'"$(${lib.getExe program} status 2>&1)"
         ;;
       (waybar)
         online || exit 1
