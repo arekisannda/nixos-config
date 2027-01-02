@@ -99,11 +99,12 @@
           devShells.default = pkgs.mkShell {
             name = "nix development shell";
             buildInputs = with pkgs; [
-              gitleaks
-              statix
               deadnix
+              gitleaks
+              isort
               nixos-anywhere
               nvd
+              statix
             ];
 
             DEV_SHELL = "nixos";

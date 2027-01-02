@@ -40,7 +40,7 @@ let
         self.homeModules.sops
         (import "${usersDir}/${user}/profiles/${profile}.nix")
       ]
-      ++ pkgs.lib.optional pkgs.stdenv.isLinux self.homeModules.flatpak;
+      ++ pkgs.lib.optional pkgs.stdenv.hostPlatform.isLinux self.homeModules.flatpak;
     });
 in
 {

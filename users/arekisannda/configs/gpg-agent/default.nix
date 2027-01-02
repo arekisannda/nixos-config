@@ -1,7 +1,9 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
+let
+  debug = false;
+in
 {
-
   services.gpg-agent = {
     enable = true;
     enableZshIntegration = true;
@@ -15,9 +17,9 @@
     };
 
     extraConfig = ''
-      ttyname $GPG_TTY
       allow-preset-passphrase
-      allow-loopback-pinentry
+    ''
+    + lib.optionalString debug ''
       # temporary, to find what triggers the login prompt:
       log-file /home/arekisannda/.gnupg/agent.log
       debug ipc
